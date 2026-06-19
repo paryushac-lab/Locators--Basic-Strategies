@@ -1,0 +1,44 @@
+import java.time.Duration;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class FlipkartButtons {
+
+    public static void main(String[] args) {
+
+        // Setup ChromeDriver
+        WebDriverManager.chromedriver().setup();
+        WebDriver driver = new ChromeDriver();
+
+        // Maximize browser
+        driver.manage().window().maximize();
+
+        // Implicit wait
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+        // Open Flipkart homepage
+        driver.get("https://www.flipkart.com");
+
+        // Find all elements having class name "btn"
+        List<WebElement> buttons = driver.findElements(By.className("btn"));
+
+        System.out.println("Total buttons found: " + buttons.size());
+
+        // Print the text of each button
+        for (WebElement button : buttons) {
+            String text = button.getText().trim();
+            if (!text.isEmpty()) {
+                System.out.println(text);
+            }
+        }
+
+        // Close browser
+        driver.quit();
+    }
+}

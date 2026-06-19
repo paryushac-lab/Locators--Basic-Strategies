@@ -1,0 +1,41 @@
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class HandleNoSuchElementException {
+
+    public static void main(String[] args) {
+
+        // Setup ChromeDriver
+        WebDriverManager.chromedriver().setup();
+        WebDriver driver = new ChromeDriver();
+
+        // Maximize browser
+        driver.manage().window().maximize();
+
+        // Implicit Wait
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+        // Open a website
+        driver.get("https://www.google.com");
+
+        try {
+            // Try to locate a non-existent element
+            driver.findElement(By.id("invalidElementID"));
+
+            System.out.println("Element found.");
+
+        } catch (NoSuchElementException e) {
+            // Custom error message
+            System.out.println("Error: Element not found! Please check the locator.");
+        } finally {
+            // Close the browser
+            driver.quit();
+        }
+    }
+}

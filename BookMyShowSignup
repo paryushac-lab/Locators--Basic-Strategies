@@ -1,0 +1,40 @@
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class BookMyShowSignup {
+
+    public static void main(String[] args) {
+
+        // Setup ChromeDriver
+        WebDriverManager.chromedriver().setup();
+        WebDriver driver = new ChromeDriver();
+
+        // Maximize browser
+        driver.manage().window().maximize();
+
+        // Implicit wait
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+        // Open BookMyShow Sign-Up/Login page
+        driver.get("https://in.bookmyshow.com/explore/home");
+
+        // Locate the mobile number field using NAME and enter a sample number
+        WebElement mobileField = driver.findElement(By.name("mobileNo"));
+        mobileField.sendKeys("9876543210");
+
+        // Locate the first button using TAG_NAME
+        WebElement button = driver.findElement(By.tagName("button"));
+
+        // Print the button text
+        System.out.println("Button Text: " + button.getText());
+
+        // Close the browser
+        driver.quit();
+    }
+}
